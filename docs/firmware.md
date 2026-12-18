@@ -60,7 +60,7 @@ To use a different network, update the `WiFi.begin()` call in `setup()`:
 // device-firmware/src/main.cpp
 WiFi.begin("YOUR_SSID", "YOUR_PASSWORD");
 
-// device-firmware-updates/src/main.cpp
+// device-firmware-updates/src/wifi.cpp
 WiFi.begin("YOUR_SSID", "YOUR_PASSWORD");
 ```
 
@@ -71,12 +71,13 @@ WiFi.begin("YOUR_SSID", "YOUR_PASSWORD");
 The firmware synchronises the real-time clock via NTP:
 
 ```cpp
-#define NTP_SERVER     "pool.ntp.org"
-int    UTC_OFFSET     = 19800;   // seconds east of UTC (e.g. 19800 = UTC+5:30)
-#define UTC_OFFSET_DST 0
+// device-firmware-updates/inc/config.h and src/time.cpp
+long time_config::utc_offset = 19800;  // seconds east of UTC (e.g. UTC+5:30)
+constexpr int utc_offset_dst = 0;
+constexpr char ntp_server[] = "pool.ntp.org";
 ```
 
-The UTC offset can also be adjusted at runtime via the **Set Time** menu option, which increments/decrements `UTC_OFFSET` by 3600 s (hours) or 60 s (minutes) as the user scrolls.
+The UTC offset can also be adjusted at runtime via the **Set Time** menu option, which increments/decrements `utc_offset` by 3600 s (hours) or 60 s (minutes) as the user scrolls.
 
 ---
 
@@ -147,24 +148,24 @@ The UTC offset can also be adjusted at runtime via the **Set Time** menu option,
 | Function | Signature | Description |
 |----------|-----------|-------------|
 | `check_temp` | `(void)` | Reads DHT22 and shows on-screen warnings for out-of-range temperature and humidity. *(base firmware)* |
-| `updateTemp` | `(void)` | Reads DHT22, publishes readings to `MEDIBOX-TEMP` and `MEDIBOX-HUMIDITY`, and shows warnings. *(updated firmware)* |
-| `updateLux` | `(void)` | Reads both LDRs, determines the brighter side, publishes to `MEDIBOX-LUX`, and updates the servo. *(updated firmware)* |
+| `update_temperature` | `(void)` | Reads DHT22, publishes readings to `MEDIBOX-TEMP` and `MEDIBOX-HUMIDITY`, and shows warnings. *(updated firmware)* |
+| `update_light_level` | `(void) → float` | Reads both LDRs, determines the brighter side, updates the servo, and returns the light level for MQTT publishing. *(updated firmware)* |
 
 ### MQTT *(updated firmware only)*
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
-| `SetupWiFi` | `(void)` | Connects to the Wi-Fi network and waits for `WL_CONNECTED`. |
-| `setupMqtt` | `(void)` | Registers the broker address and the receive callback. |
-| `connectToBroker` | `(void)` | Connects to the broker, subscribes to all control topics, and publishes initial servo parameters. |
-| `mqttFunc` | `(void)` | Called from `loop()`; reconnects if needed, runs the MQTT client loop, and publishes sensor data. |
-| `recieveCallback` | `(char* topic, byte* payload, unsigned int length)` | Handles incoming MQTT messages for servo angle, control factor, and alarm commands. |
+| `connect_wifi` | `(void)` | Connects to the Wi-Fi network and waits for `WL_CONNECTED`. |
+| `setup_mqtt` | `(void)` | Registers the broker address and receive callback. |
+| `mqtt_loop` | `(void)` | Reconnects if needed and runs the MQTT client loop. |
+| `publish_temperature` | `(float temperature, float humidity)` | Publishes sensor readings to the temperature and humidity topics. |
+| `publish_light_level` | `(float light_level)` | Publishes the LDR light level to `MEDIBOX-LUX`. |
 
 ### Servo *(updated firmware only)*
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
-| `updateServoPos` | `(void)` | Recalculates and writes the servo angle using the LDR readings and the current `minAngle` / `ctrlFactor` values. |
+| `set_min_angle` / `set_control_factor` | `(float)` | Update servo parameters received from MQTT and recalculate its position. |
 
 ---
 

@@ -23,7 +23,7 @@ Production firmware for the Smart MediBox. This version extends the base firmwar
 
 ### Wi-Fi
 
-Edit `SetupWiFi()` in `src/main.cpp`:
+Edit `connect_wifi()` in `src/wifi.cpp`:
 
 ```cpp
 WiFi.begin("YOUR_SSID", "YOUR_PASSWORD");
@@ -31,30 +31,36 @@ WiFi.begin("YOUR_SSID", "YOUR_PASSWORD");
 
 ### Timezone
 
-Adjust the initial value of `UTC_OFFSET` (in seconds) at the top of `src/main.cpp`:
+Adjust the initial value of `utc_offset` (in seconds) in `src/time.cpp`:
 
 ```cpp
-int UTC_OFFSET = 19800;  // UTC+5:30; use 0 for UTC
+long time_config::utc_offset = 19800;  // UTC+5:30; use 0 for UTC
 ```
 
 ### MQTT Broker
 
-Update `setupMqtt()` in `src/main.cpp` to point to a different broker:
+Update the broker values in `inc/config.h`:
 
 ```cpp
-mqttClient.setServer("your.broker.host", 1883);
+constexpr char broker[] = "your.broker.host";
 ```
 
 ### Servo Defaults
 
-Initial servo parameters are set at the top of `src/main.cpp`:
+Initial servo parameters are set in `src/servo_control.cpp`:
 
 ```cpp
-float minAngle   = 30;    // minimum servo angle (degrees)
-float ctrlFactor = 0.75;  // control factor (0.0–1.0)
+float min_angle = 30;         // minimum servo angle (degrees)
+float control_factor = 0.75;  // control factor (0.0–1.0)
 ```
 
 These are also published to the MQTT broker on first connection so the dashboard sliders update to match.
+
+## Source Layout
+
+- `src/main.cpp` coordinates hardware setup and the main loop.
+- `inc/config.h` contains pin, display, time, and MQTT configuration.
+- Display, clock, alarms, menu, Wi-Fi, MQTT, temperature, and servo logic each live in their own `src/*.cpp` module with a matching public header in `inc/`.
 
 ## Pin Assignments
 
