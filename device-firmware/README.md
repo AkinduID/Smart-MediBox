@@ -29,20 +29,25 @@ WiFi.begin("YOUR_SSID", "YOUR_PASSWORD");
 
 ### Timezone
 
-Adjust `UTC_OFFSET` (in seconds) in `src/main.cpp`:
+Adjust `time_config::utc_offset` (in seconds) in `inc/config.h`:
 
 ```cpp
-#define UTC_OFFSET 0   // UTC; use 19800 for UTC+5:30, etc.
+namespace time_config {
+constexpr long utc_offset = 0;  // UTC; use 19800 for UTC+5:30, etc.
+}
 ```
 
 ### Alarm Defaults
 
-Pre-set alarm times are defined near the top of `src/main.cpp`:
+Pre-set alarm times are defined in `src/alarm.cpp`:
 
 ```cpp
-int alarm_hours[]   = {0, 1};   // hours for alarm 1 and alarm 2
-int alarm_minutes[] = {1, 10};  // minutes for alarm 1 and alarm 2
+int alarm_hours[2]   = {0, 1};   // hours for alarm 1 and alarm 2
+int alarm_minutes[2] = {1, 10};  // minutes for alarm 1 and alarm 2
 ```
+
+Firmware code is split by responsibility: public declarations and shared
+configuration live in `inc/`, while implementations live in `src/`.
 
 ## Pin Assignments
 
