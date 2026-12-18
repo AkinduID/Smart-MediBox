@@ -1,9 +1,7 @@
-#include "network.h"
+#include "global.h"
 
 #include <Arduino.h>
 #include <WiFi.h>
-
-#include "display.h"
 
 void connect_wifi() {
   Serial.println();

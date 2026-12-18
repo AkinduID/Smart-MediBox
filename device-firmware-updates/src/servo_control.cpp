@@ -1,4 +1,4 @@
-#include "device.h"
+#include "global.h"
 
 #include <Arduino.h>
 #include <ESP32Servo.h>

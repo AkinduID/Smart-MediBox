@@ -1,9 +1,8 @@
-#include "device.h"
+#include "global.h"
 
 #include <Arduino.h>
 
 #include "config.h"
-#include "display.h"
 
 bool alarm_enabled = true;
 int n_alarms = 2;

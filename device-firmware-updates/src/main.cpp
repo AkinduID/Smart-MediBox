@@ -1,10 +1,8 @@
 #include <Arduino.h>
 #include <WiFi.h>
 
-#include "device.h"
+#include "global.h"
 #include "config.h"
-#include "display.h"
-#include "network.h"
 
 void setup() {
   Serial.begin(115200);

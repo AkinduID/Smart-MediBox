@@ -1,4 +1,4 @@
-#include "network.h"
+#include "global.h"
 
 #include <Arduino.h>
 #include <PubSubClient.h>
@@ -6,7 +6,6 @@
 #include <cstring>
 
 #include "config.h"
-#include "device.h"
 
 namespace {
 WiFiClient wifi_client;

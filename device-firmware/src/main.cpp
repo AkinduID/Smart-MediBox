@@ -1,9 +1,8 @@
 #include <Arduino.h>
 #include <WiFi.h>
 
-#include "device.h"
+#include "global.h"
 #include "config.h"
-#include "display.h"
 
 void setup() {
   pinMode(pins::buzzer, OUTPUT);
