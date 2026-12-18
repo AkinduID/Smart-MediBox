@@ -1,4 +1,4 @@
-#include "wifi.h"
+#include "network.h"
 
 #include <Arduino.h>
 #include <WiFi.h>

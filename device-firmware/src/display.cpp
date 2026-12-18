@@ -3,7 +3,7 @@
 #include <Wire.h>
 
 #include "config.h"
-#include "clock.h"
+#include "device.h"
 
 Adafruit_SSD1306 display(display_config::width, display_config::height, &Wire,
                          display_config::reset_pin);

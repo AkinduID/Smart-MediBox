@@ -1,13 +1,12 @@
-#include "mqtt.h"
+#include "network.h"
 
 #include <Arduino.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
 #include <cstring>
 
-#include "alarm.h"
 #include "config.h"
-#include "servo_control.h"
+#include "device.h"
 
 namespace {
 WiFiClient wifi_client;

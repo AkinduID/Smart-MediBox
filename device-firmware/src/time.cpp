@@ -1,9 +1,8 @@
-#include "clock.h"
+#include "device.h"
 
 #include <Arduino.h>
 #include <time.h>
 
-#include "alarm.h"
 #include "display.h"
 
 int days = 0;

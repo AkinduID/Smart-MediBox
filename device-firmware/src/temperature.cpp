@@ -1,4 +1,4 @@
-#include "temperature.h"
+#include "device.h"
 
 #include <Arduino.h>
 #include <DHTesp.h>

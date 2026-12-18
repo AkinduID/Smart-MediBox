@@ -1,4 +1,4 @@
-#include "alarm.h"
+#include "device.h"
 
 #include <Arduino.h>
 

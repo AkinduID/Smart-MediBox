@@ -1,5 +1,7 @@
 #pragma once
 
+void connect_wifi();
+
 void setup_mqtt();
 void mqtt_loop();
 void publish_temperature(float temperature, float humidity);

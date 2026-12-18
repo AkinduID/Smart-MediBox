@@ -1,9 +1,8 @@
-#include "clock.h"
+#include "device.h"
 
 #include <Arduino.h>
 #include <time.h>
 
-#include "alarm.h"
 #include "config.h"
 #include "display.h"
 

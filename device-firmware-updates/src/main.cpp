@@ -1,15 +1,10 @@
 #include <Arduino.h>
 #include <WiFi.h>
 
-#include "alarm.h"
-#include "clock.h"
+#include "device.h"
 #include "config.h"
 #include "display.h"
-#include "menu.h"
-#include "mqtt.h"
-#include "servo_control.h"
-#include "temperature.h"
-#include "wifi.h"
+#include "network.h"
 
 void setup() {
   Serial.begin(115200);

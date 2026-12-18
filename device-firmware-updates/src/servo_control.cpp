@@ -1,4 +1,4 @@
-#include "servo_control.h"
+#include "device.h"
 
 #include <Arduino.h>
 #include <ESP32Servo.h>
