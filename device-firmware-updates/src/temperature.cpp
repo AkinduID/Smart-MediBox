@@ -1,11 +1,9 @@
-#include "temperature.h"
+#include "global.h"
 
 #include <Arduino.h>
 #include <DHTesp.h>
 
 #include "config.h"
-#include "display.h"
-#include "mqtt.h"
 
 namespace {
 DHTesp dht_sensor;

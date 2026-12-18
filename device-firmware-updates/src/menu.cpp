@@ -1,11 +1,8 @@
-#include "menu.h"
+#include "global.h"
 
 #include <Arduino.h>
 
-#include "alarm.h"
-#include "clock.h"
 #include "config.h"
-#include "display.h"
 
 namespace {
 int current_mode = 0;

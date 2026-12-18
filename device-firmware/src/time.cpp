@@ -1,10 +1,7 @@
-#include "clock.h"
+#include "global.h"
 
 #include <Arduino.h>
 #include <time.h>
-
-#include "alarm.h"
-#include "display.h"
 
 int days = 0;
 int hours = 0;

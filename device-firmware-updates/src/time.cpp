@@ -1,11 +1,9 @@
-#include "clock.h"
+#include "global.h"
 
 #include <Arduino.h>
 #include <time.h>
 
-#include "alarm.h"
 #include "config.h"
-#include "display.h"
 
 long time_config::utc_offset = 19800;
 

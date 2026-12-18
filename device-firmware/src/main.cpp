@@ -1,11 +1,8 @@
 #include <Arduino.h>
 #include <WiFi.h>
 
-#include "clock.h"
+#include "global.h"
 #include "config.h"
-#include "display.h"
-#include "menu.h"
-#include "temperature.h"
 
 void setup() {
   pinMode(pins::buzzer, OUTPUT);
